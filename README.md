@@ -113,3 +113,10 @@ Everything the page shows is read from `runs/*.json`. `ref/` holds the OEIS b-fi
 ## License
 
 MIT. OEIS data (A007346, A002326) is used under CC BY-SA 4.0.
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/faro-shuffle/
+- 📝 記事: https://qiita.com/sen-ltd/items/46f8ca0806f8dab334fb
+<!-- /sen-publish:links -->
