@@ -1,0 +1,23 @@
+{
+  "name": "faro-shuffle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Perfect (faro) shuffles in the browser with an optimal solver: shortest in/out words by bidirectional BFS, Elmsley's binary rule proved shortest, exact group orders by Schreier-Sims, and full Cayley-graph censuses. TypeScript, no runtime deps.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "orders": "node tools/orders.mts",
+    "cayley": "node tools/cayley.mts",
+    "verify": "node tools/verify.mts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.5"
+  },
+  "license": "MIT"
+}

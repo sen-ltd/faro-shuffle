@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faro shuffle — perfect in/out shuffles with an optimal solver, exact group orders and God's numbers</title>
+    <meta
+      name="description"
+      content="Perfect (faro) shuffles in the browser: a puzzle where you unscramble a deck with in- and out-shuffles, a bidirectional-BFS solver that finds the shortest word, Elmsley's binary rule proved shortest, the order of the shuffle group for every deck up to 400 cards rechecked against OEIS A007346, and full Cayley-graph censuses (God's number) up to 24 cards."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141518'/%3E%3Crect x='7' y='6' width='12' height='18' rx='2' fill='none' stroke='%23d9b45a' stroke-width='2' transform='rotate(-10 13 15)'/%3E%3Crect x='13' y='8' width='12' height='18' rx='2' fill='%23141518' stroke='%23d9b45a' stroke-width='2' transform='rotate(10 19 17)'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Faro shuffle <span>perfect shuffles, solved</span></h1>
+        <p class="sub">
+          Cut the deck exactly in half and interleave the halves card by card. If the top card stays on top it is an
+          <b>out-shuffle</b> (O); if it goes second, an <b>in-shuffle</b> (I). Eight out-shuffles bring a 52-card deck back
+          to new-deck order, 26 in-shuffles turn it upside down, and the two together reach exactly
+          <b>26!·2²⁶ ≈ 2.7·10³⁴</b> orders — every order in which the cards at positions <i>i</i> and 53−<i>i</i> stay
+          together as a pair.
+        </p>
+        <p class="sub">
+          <b>Puzzle:</b> the target order was made from a new deck by a few perfect shuffles. Reach it with as few
+          shuffles as you can (keys I, O, Backspace). The solver finds the <b>shortest</b> I/O word by a bidirectional search.
+        </p>
+      </header>
+
+      <div id="wrap">
+        <div class="stage">
+          <h3>reach the target</h3>
+          <div class="panel">
+            <div class="controls">
+              <label class="sel">cards <select id="size"></select></label>
+              <label class="sel">scramble <select id="len"></select></label>
+              <button id="btnNew">New deck</button>
+              <span class="sep"></span>
+              <button id="btnI" class="primary" title="in-shuffle (key I)">In ▸</button>
+              <button id="btnO" class="primary" title="out-shuffle (key O)">Out ▸</button>
+              <button id="btnUndo" title="undo (Backspace)">Undo</button>
+              <button id="btnSolve">Solver</button>
+            </div>
+            <div class="rowlab">now <span id="word" class="mono dim"></span></div>
+            <div id="deck" class="deck"></div>
+            <div class="rowlab">target</div>
+            <div id="target" class="deck"></div>
+            <div id="status" aria-live="polite"></div>
+          </div>
+
+          <h3>elmsley's trick <span class="dim">— send the top card to any position: write it in binary, 1 = in, 0 = out</span></h3>
+          <div class="panel">
+            <div class="controls">
+              <label class="sel">52 cards, position <input id="kpos" type="range" min="0" max="51" value="10" /></label>
+              <b id="kval" class="mono">10</b>
+              <button id="btnElm">Play ▸</button>
+            </div>
+            <div id="elm" class="mono small"></div>
+            <div id="elmDeck" class="deck"></div>
+          </div>
+
+          <h3>god's number <span class="dim">— how many deck orders are exactly d shuffles from new-deck order (full census)</span></h3>
+          <div class="panel">
+            <div class="controls"><label class="sel">cards <select id="csize"></select></label> <span id="cinfo" class="small dim"></span></div>
+            <svg id="chart" class="chart" viewBox="0 0 760 240" role="img" aria-label="distance distribution"></svg>
+            <div class="small dim" id="chartHover">&nbsp;</div>
+          </div>
+        </div>
+
+        <div class="side">
+          <h3>the shuffle group <span class="dim">— order of &lt;I, O&gt;, proved</span></h3>
+          <div class="panel" id="ordersTab"></div>
+          <h3>turning the deck over <span class="dim">— shortest word for the reversal</span></h3>
+          <div class="panel" id="revTab"></div>
+          <h3>checks</h3>
+          <div class="panel" id="checks"></div>
+        </div>
+      </div>
+
+      <footer>
+        <a href="https://github.com/sen-ltd/faro-shuffle">source</a> · MIT · <a href="https://sen.ltd/">SEN LLC</a> · OEIS data
+        (A007346, A002326) under CC BY-SA 4.0
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
